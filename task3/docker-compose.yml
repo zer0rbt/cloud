@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:14-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: main_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data/
+    networks:
+      - app-network
+
+  app:
+    build: ./app
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: main_db
+      POSTGRES_HOST: db
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+volumes:
+  pgdata:
+
+networks:
+  app-network:
+    driver: bridge
